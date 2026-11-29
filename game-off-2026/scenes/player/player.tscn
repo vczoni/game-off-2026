@@ -22,8 +22,12 @@ albedo_color = Color(0.58431375, 0.58431375, 0.58431375, 0.28627452)
 material = SubResource("StandardMaterial3D_45ucu")
 size = Vector2(1, 2)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_75vfm"]
+size = Vector3(1, 1.2176514, 1.015625)
+
 [node name="Player" type="RigidBody3D" unique_id=1441651900]
 collision_layer = 2
+collision_mask = 5
 mass = 100.0
 physics_material_override = SubResource("PhysicsMaterial_rssyh")
 center_of_mass_mode = 1
@@ -65,6 +69,7 @@ metadata/_custom_type_script = "uid://b8dk4b3c1wp3k"
 
 [node name="RayCast3D" type="RayCast3D" parent="Aerodynamics" unique_id=1148700080]
 target_position = Vector3(0, -3.8, 0)
+collision_mask = 5
 
 [node name="LandingSensors" type="Node3D" parent="." unique_id=2135933993 node_paths=PackedStringArray("player")]
 script = ExtResource("5_p47bc")
@@ -99,3 +104,12 @@ text = "12345"
 font = ExtResource("6_75vfm")
 font_size = 82
 outline_size = 48
+
+[node name="LandingCollisionDetector" type="Area3D" parent="." unique_id=1454375563]
+collision_layer = 0
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LandingCollisionDetector" unique_id=594726772]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55010986, -0.0078125)
+shape = SubResource("BoxShape3D_75vfm")
+debug_color = Color(0.79667073, 0.26820043, 0.81728125, 0.41960785)

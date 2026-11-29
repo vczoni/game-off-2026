@@ -57,9 +57,26 @@ func _physics_process(delta: float) -> void:
 	# safe velocity check
 	player_velocity_kph = player.linear_velocity.length() / 3.6
 
+	# check crashing bodies
+	if state not in [LandingState.START, LandingState.CRASHED, LandingState.LANDED]:
+		check_crash_colliding()
+
 	# state check
 	check_state(delta)
 
+
+# crash collisions
+
+func check_crash_colliding() -> void:
+	for body in player.landing_detector.get_overlapping_bodies():
+		if body is Terrain3D:
+			crash()
+		elif body.get_collision_layer_value(1):
+			return
+		else:
+			for body2 in player.get_colliding_bodies():
+				if body2 is Terrain3D or body2.get_collision_layer_value(3):
+					crash()
 
 # landing states
 
@@ -80,7 +97,7 @@ func check_state(delta: float) -> void:
 	elif state == LandingState.CRASHING:
 		crashing_state()
 	elif state == LandingState.LANDING:
-		landing_state()
+		landing_state(delta)
 	elif state == LandingState.SAFELY_STOPPING:
 		safe_stopping_state(delta)
 	elif state == LandingState.UNSAFELY_STOPPING:
@@ -141,7 +158,7 @@ func approaching_state(delta: float) -> void:
 	add_approach_bonus(delta)
 
 
-func landing_state() -> void:
+func landing_state(delta: float) -> void:
 	if safe_landing_sensor.is_colliding():
 		enter_state(LandingState.SAFELY_STOPPING)
 	elif (
@@ -155,6 +172,7 @@ func landing_state() -> void:
 	elif not approaching_sensor.is_colliding():
 		enter_state(LandingState.FLYING)
 		fadeout_bonus_label()
+	add_approach_bonus(delta/2)
 
 
 func safe_stopping_state(delta: float) -> void:

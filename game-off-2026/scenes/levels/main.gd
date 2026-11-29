@@ -7,6 +7,7 @@ extends Node3D
 @onready var player: Player = $Player
 @onready var camera_follow: CameraFollow = $CameraFollow
 @onready var game_hud: GameHUD = $UI/HUD
+@onready var game_levelhud: CanvasLayer = $UI/LevelHUD
 @onready var title_screen: CanvasLayer = $UI/TitleScreen
 @onready var pause_screen: CanvasLayer = $UI/PauseScreen
 @onready var control_screen: CanvasLayer = $UI/Controls
@@ -72,6 +73,7 @@ func reset_level() -> void:
 	_initial_player_position = player.global_position
 	GameScores.reset_best_scores(n_levels)
 	reset_score_aux_vars()
+	game_levelhud.present_faded_title(current_level_id, 3.5)
 
 
 func hide_ui() -> void:
@@ -131,6 +133,7 @@ func set_title_screen() -> void:
 func start_game() -> void:
 	hide_ui()
 	game_hud.show()
+	game_levelhud.show()
 	camera_follow.set_to_follow()
 
 

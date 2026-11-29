@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c6anslygwm3mp" path="res://scenes/levels/player_placeholder.tscn" id="1_m802k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_m802k"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+sky_top_color = Color(2.1370053e-05, 0.7919483, 0.948278, 1)
+sky_horizon_color = Color(0.7884862, 0.6469933, 0.4060208, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
 [sub_resource type="Sky" id="Sky_i2aat"]
@@ -31,20 +32,23 @@ environment = SubResource("Environment_2djvx")
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
 shadow_enabled = true
 
-[node name="LandingSpots" type="Node3D" parent="." unique_id=440149928]
+[node name="LandingPad" type="Node3D" parent="." unique_id=440149928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 41)
 
-[node name="Lane" type="CSGBox3D" parent="LandingSpots" unique_id=152049812]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4499998, -43)
+[node name="Lane" type="CSGBox3D" parent="LandingPad" unique_id=152049812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4499998, -54)
 material_override = SubResource("StandardMaterial3D_0owmy")
 use_collision = true
-size = Vector3(5, 3, 80)
+collision_mask = 0
+size = Vector3(8, 3, 100)
 
-[node name="Field" type="CSGBox3D" parent="LandingSpots" unique_id=633783591]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -44.5)
+[node name="Field" type="CSGBox3D" parent="LandingPad" unique_id=633783591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -54.5)
 material_override = SubResource("StandardMaterial3D_75vfm")
 use_collision = true
-collision_layer = 5
-size = Vector3(80, 3, 92)
+collision_layer = 4
+collision_mask = 0
+size = Vector3(20, 3, 110)
 
 [node name="PlayerPlaceholder" parent="." unique_id=2005679955 instance=ExtResource("1_m802k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 70, 300)

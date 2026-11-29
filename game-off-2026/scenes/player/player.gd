@@ -26,6 +26,7 @@ var cg_xz_trim: Vector2
 @onready var cg_marker: Node3D = $CoG/Mesh
 @onready var cg_range: MeshInstance3D = $CoG/RangeMesh
 @onready var landing_sensors: Node3D = $LandingSensors
+@onready var landing_detector: Area3D = $LandingCollisionDetector
 
 
 # main functions

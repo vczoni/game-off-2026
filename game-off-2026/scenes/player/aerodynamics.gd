@@ -81,6 +81,7 @@ func _physics_process(_delta: float) -> void:
 	calc_aerodynamic_forces()
 	apply_flight_forces()
 	apply_control_forces()
+	apply_correcting_yaw()
 
 
 # apply forces
@@ -101,6 +102,18 @@ func apply_control_forces() -> void:
 	else:
 		pitch_intensity = pitch_back_intensity
 	object.apply_torque(global_basis.x * input_axis.y * pitch_intensity)
+
+
+func apply_correcting_yaw() -> void:
+	if object.linear_velocity.length() > 0.5:
+		var glider_direction := -global_basis.z.normalized()
+		var glider_up := global_basis.y.normalized()
+		var v_proj := object.linear_velocity - glider_up * object.linear_velocity.dot(glider_up)
+		var yaw_angle := rad_to_deg(glider_direction.signed_angle_to(v_proj.normalized(), glider_up))
+		yaw_angle = round(yaw_angle * 1000)/1000
+		if abs(yaw_angle) < 45:
+			#print(yaw_angle)
+			object.apply_torque(yaw_angle * 8 * glider_up)
 
 
 # coefficient calculation
@@ -132,7 +145,7 @@ func calc_coeffs() -> void:
 		CM = cm
 
 	# groud effect
-	#check_ground_effect()
+	check_ground_effect()
 
 
 func calculate_cl() -> void:
@@ -174,7 +187,7 @@ func calc_aerodynamic_forces() -> void:
 		var Dvector_local = global_basis.inverse() * Dvector
 		var Lvector_local = Dvector_local.rotated(Vector3.RIGHT, -PI/2.0)
 		Lvector = L * (global_basis * Lvector_local).normalized()
-		Mvector = global_basis.x * M
+		Mvector = global_basis.x.normalized() * M
 
 
 # ground effect
@@ -185,18 +198,24 @@ func check_ground_effect() -> void:
 
 
 func apply_ground_effect() -> void:
-	if vinf.length() > 1.0:
-		var h_ge: float = (global_position - ground_effect_detector.get_collision_point()).y/2
-		var r: float = h_ge/wing_span
+	var speed := vinf.length()
+	if speed > 1.0 and speed < 100:
+		var h_ge: float = (global_position - ground_effect_detector.get_collision_point()).y
+		h_ge = max(0.2, h_ge*0.1)
+		var r: float = round(h_ge/wing_span*10000)/10000
 
 		#  effect on CD
 		var R_cd = 1 - exp(-2.48*(2*r)**(0.768))
-		CDi = clampf(R_cd, 0.2, 1.5) * CDi
+		if is_nan(R_cd):
+			R_cd = 0.23
+		CDi = R_cd * CDi
 		CD = cd + CDi
-		
+
 		#  effect on CL
 		var R_cl: float = (
 			(1 + 0.918*(288*(r**0.787)*exp(-9.14*(r**0.327))/(8**0.882)))
 			* (1 + 0.269*(CL**1.45)/((8**3.18)*r**1.12))
 		)
-		CL = clampf(R_cl, 0.9, 2.5) * CL
+		if is_nan(R_cl):
+			R_cl = 1.16
+		CL = R_cl * CL
