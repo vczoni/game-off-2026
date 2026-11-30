@@ -189,7 +189,6 @@ func update_landing_pads() -> void:
 	var landing_pads_node = $LandingPads
 	for i in range(n_levels):
 		var landing_pad: LandingPad = landing_pads_node.get_child(i)
-		print(i+1 == current_level_id)
 		if (i+1) == current_level_id:
 			landing_pad.activate()
 		else:

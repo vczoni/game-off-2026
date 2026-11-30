@@ -27,6 +27,7 @@ var cg_xz_trim: Vector2
 @onready var cg_range: MeshInstance3D = $CoG/RangeMesh
 @onready var landing_sensors: Node3D = $LandingSensors
 @onready var landing_detector: Area3D = $LandingCollisionDetector
+@onready var wind_noise: AudioStreamPlayer3D = $AudioStreamPlayer3D
 @onready var aero: Aerodynamics = $Aerodynamics
 
 
@@ -56,6 +57,9 @@ func _physics_process(delta: float) -> void:
 		hard_reset_cg_trim()
 		GameInputs.deactivate_trim_reset()
 
+	# audio
+	adjust_wind_noise()
+
 
 func init_player() -> void:
 	initial_transform = global_transform
@@ -69,6 +73,7 @@ func init_player() -> void:
 	cg_plane.size.x = cg_x_width
 	cg_plane.center_offset.z = (max_cg_z + min_cg_z)/2
 	set_initial_velocity()
+	wind_noise.play()
 
 
 func set_initial_velocity() -> void:
@@ -118,3 +123,10 @@ func reset_cg_trim() -> void:
 
 func hard_reset_cg_trim() -> void:
 	cg_xz_trim = Vector2(initial_cg.x, initial_cg.z)
+
+
+# wind noise
+
+func adjust_wind_noise() -> void:
+	wind_noise.pitch_scale = 1 + linear_velocity.length()**2.3/2500
+	

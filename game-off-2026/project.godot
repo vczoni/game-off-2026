@@ -74,6 +74,7 @@ set_trim={
 3d_physics/layer_1="Landing Site"
 3d_physics/layer_2="Player"
 3d_physics/layer_3="Crash Site"
+3d_physics/layer_4="Landing Without Bonus"
 
 [physics]
 

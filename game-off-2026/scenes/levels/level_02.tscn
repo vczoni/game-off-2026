@@ -1,15 +1,13 @@
 [gd_scene format=3 uid="uid://bw18xfrxn153e"]
 
 [ext_resource type="PackedScene" uid="uid://c6anslygwm3mp" path="res://scenes/levels/player_placeholder.tscn" id="1_f5vym"]
+[ext_resource type="Texture2D" uid="uid://bgh0w0jlf453t" path="res://assets/skybox/golden_gate_hills_4k.exr" id="1_vq1pa"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_m802k"]
-sky_top_color = Color(0.27243727, 0.42756537, 0.78860486, 1)
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_bottom_color = Color(0.11420489, 0.19369903, 0.16683114, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2djvx"]
+panorama = ExtResource("1_vq1pa")
 
 [sub_resource type="Sky" id="Sky_i2aat"]
-sky_material = SubResource("ProceduralSkyMaterial_m802k")
+sky_material = SubResource("PanoramaSkyMaterial_2djvx")
 
 [sub_resource type="Environment" id="Environment_2djvx"]
 background_mode = 2

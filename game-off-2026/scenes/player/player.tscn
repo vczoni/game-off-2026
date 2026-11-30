@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://rsl61srw4680" path="res://assets/center-of-gravity-icon.png" id="3_p47bc"]
 [ext_resource type="Script" uid="uid://blemx75oy0msx" path="res://scenes/player/landing_sensors.gd" id="5_p47bc"]
 [ext_resource type="FontFile" uid="uid://btjf4l1ct8ndq" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="6_75vfm"]
+[ext_resource type="AudioStream" uid="uid://doethuc3c17m0" path="res://assets/sfx/476849__jackyyang09__wind-ambience-looping.wav" id="7_0owmy"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rssyh"]
 friction = 0.55
@@ -27,7 +28,7 @@ size = Vector3(1, 1.2176514, 1.015625)
 
 [node name="Player" type="RigidBody3D" unique_id=1441651900]
 collision_layer = 2
-collision_mask = 5
+collision_mask = 13
 mass = 100.0
 physics_material_override = SubResource("PhysicsMaterial_rssyh")
 center_of_mass_mode = 1
@@ -79,22 +80,27 @@ player = NodePath("..")
 [node name="ApproachingSensor" type="RayCast3D" parent="LandingSensors" unique_id=1140376485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.439)
 target_position = Vector3(0, -3.15, 0)
+collision_mask = 9
 
 [node name="LandingSensorL" type="RayCast3D" parent="LandingSensors" unique_id=46152439]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.633, 0.03, -0.435)
 target_position = Vector3(0, -0.07, 0)
+collision_mask = 9
 
 [node name="LandingSensorR" type="RayCast3D" parent="LandingSensors" unique_id=1835134489]
 transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0.633, 0.03, -0.435)
 target_position = Vector3(0, -0.07, 0)
+collision_mask = 9
 
 [node name="SafeLandingSensor" type="RayCast3D" parent="LandingSensors" unique_id=1944438455]
 transform = Transform3D(1, 0, 0, 0, 0.94261134, 0.33389196, 0, -0.33389196, 0.94261134, 0, 0.76495165, 1.5595554)
 target_position = Vector3(0, -0.25, 0)
+collision_mask = 9
 
 [node name="CrashLandingSensor" type="RayCast3D" parent="LandingSensors" unique_id=93330673]
 transform = Transform3D(1, 0, 0, 0, 0.5406406, -0.84125376, 0, 0.84125376, 0.5406406, 0, 1.2584517, -1.360362)
 target_position = Vector3(0, -0.8, 0)
+collision_mask = 9
 
 [node name="BonusLabel" type="Label3D" parent="LandingSensors" unique_id=230542119]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3172547, 0.32338357, 1.6544652)
@@ -114,3 +120,6 @@ collision_mask = 5
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55010986, -0.0078125)
 shape = SubResource("BoxShape3D_75vfm")
 debug_color = Color(0.79667073, 0.26820043, 0.81728125, 0.41960785)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1147722032]
+stream = ExtResource("7_0owmy")

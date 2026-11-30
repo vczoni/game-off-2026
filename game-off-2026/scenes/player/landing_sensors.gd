@@ -41,6 +41,7 @@ var player_velocity_kph: float
 var approaching_height: float = -1.0
 var _landing_bonus: float = 1.0
 var landing_bonus: float = 1.0
+var bonus_flag: bool = true
 
 var safe_velocity: bool:
 	get:
@@ -109,6 +110,10 @@ func check_state(delta: float) -> void:
 
 
 func enter_state(new_state: LandingState) -> void:
+	# check bonus
+	if new_state == LandingState.APPROACHING:
+		check_bonus_flag()
+
 	# landing signaling
 	if new_state == LandingState.LANDED:
 		register_landing_bonus()
@@ -227,6 +232,13 @@ func crashed_state() -> void:
 
 # landing bonus
 
+func check_bonus_flag() -> void:
+	var hit = approaching_sensor.get_collider()
+	bonus_flag = hit.get_collision_layer_value(1)
+	if not bonus_flag:
+		_landing_bonus = 0.5
+
+
 func register_landing_bonus() -> void:
 	landing_bonus = _landing_bonus
 
@@ -237,21 +249,27 @@ func kill_landing_bonus() -> void:
 
 
 func add_approach_bonus(delta: float) -> void:
-	_landing_bonus += (approaching_height**-0.7*player_velocity_kph**-1.3) * delta
-	bonus_label.text = "x%.3f" % _landing_bonus
+	if bonus_flag:
+		_landing_bonus += (approaching_height**-0.7*player_velocity_kph**-1.3) * delta
+		bonus_label.text = "x%.3f" % _landing_bonus
 
 
 func add_stopping_bonus(delta: float) -> void:
-	_landing_bonus *= 1 + (1/max(0.4, (player_velocity_kph + 0.2))**1.4)/10 * delta
-	bonus_label.text = "x%.3f" % _landing_bonus
+	if bonus_flag:
+		_landing_bonus *= 1 + (1/max(0.4, (player_velocity_kph + 0.2))**1.4)/10 * delta
+		bonus_label.text = "x%.3f" % _landing_bonus
 
 
 func add_unsafe_stopping_bonus(delta: float) -> void:
-	_landing_bonus -= delta / 3
-	bonus_label.text = "x%.3f" % _landing_bonus
+	if bonus_flag:
+		_landing_bonus -= delta / 3
+		bonus_label.text = "x%.3f" % _landing_bonus
 
 
 func fadein_bonus_label(tween_time: float = 0.3) -> void:
+	if not bonus_flag:
+		return
+
 	bonus_label.modulate.a = 0
 	bonus_label.show()
 	var tween := create_tween()
@@ -261,6 +279,9 @@ func fadein_bonus_label(tween_time: float = 0.3) -> void:
 
 
 func fadeout_bonus_label(tween_time: float = 1.0, after: float = 0) -> void:
+	if not bonus_flag:
+		return
+
 	if after > 0:
 		await get_tree().create_timer(after).timeout
 
