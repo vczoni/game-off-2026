@@ -18,7 +18,10 @@ extends Node3D
 const LEVEL_PATHS: Array[String] = [
 	"res://scenes/levels/level_01.tscn",
 	"res://scenes/levels/level_02.tscn",
+	"res://scenes/levels/level_03.tscn",
+	"res://scenes/levels/level_04.tscn",
 ]
+
 
 var current_level_id: int
 var current_level: Node3D
@@ -66,18 +69,18 @@ func main_level_setup() -> void:
 	set_current_level(initial_level_id)
 	reset_level()
 	update_hud_best_values()
-	print(distance)
 
 
 func reset_level() -> void:
 	_initial_player_position = player.global_position
 	GameScores.reset_best_scores(n_levels)
 	reset_score_aux_vars()
-	game_levelhud.present_faded_title(current_level_id, 3.5)
+	update_landing_pads()
 
 
 func hide_ui() -> void:
 	game_hud.hide()
+	game_levelhud.hide()
 	pause_screen.hide()
 	control_screen.hide()
 	title_screen.hide()
@@ -116,6 +119,7 @@ func update_hud() -> void:
 	game_hud.update_speed(v_player)
 	game_hud.update_max_speed(v_max)
 	game_hud.update_score(score)
+	game_hud.toggle_stall(player.aero.stall)
 
 
 func update_hud_best_values() -> void:
@@ -140,6 +144,7 @@ func start_game() -> void:
 func pause_game() -> void:
 	hide_ui()
 	game_hud.show()
+	game_levelhud.show()
 	pause_screen.show()
 	camera_follow.set_to_orbit()
 
@@ -152,6 +157,7 @@ func show_control() -> void:
 func unpause_game() -> void:
 	hide_ui()
 	game_hud.show()
+	game_levelhud.show()
 	camera_follow.set_to_follow()
 
 
@@ -177,6 +183,20 @@ func register_best_scores() -> void:
 	update_hud_best_values()
 
 
+# landing pad hinting
+
+func update_landing_pads() -> void:
+	var landing_pads_node = $LandingPads
+	for i in range(n_levels):
+		var landing_pad: LandingPad = landing_pads_node.get_child(i)
+		print(i+1 == current_level_id)
+		if (i+1) == current_level_id:
+			landing_pad.activate()
+		else:
+			landing_pad.deactivate()
+		
+
+
 # level managemnent
 
 func get_level_path(level_id: int) -> String:
@@ -195,7 +215,8 @@ func set_current_level(level_id: int) -> void:
 	player.global_transform = spawn.global_transform
 	player.initial_speed = spawn.player_initial_speed
 	player.init_player()
-	spawn.hide()
+	#spawn.hide()
+	spawn.queue_free()
 	camera_follow.start()
 
 
@@ -210,6 +231,7 @@ func next_level() -> void:
 	if current_level_id < n_levels:
 		change_level(current_level_id+1)
 		camera_follow.set_to_follow()
+		present_level_label()
 	else:
 		game_over()
 
@@ -217,3 +239,9 @@ func next_level() -> void:
 func game_over() -> void:
 	change_level(1)
 	GameManager.restart_soft()
+
+
+# patch
+
+func present_level_label() -> void:
+	game_levelhud.present_faded_title(current_level_id, 3.0)

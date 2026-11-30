@@ -181,3 +181,12 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.7137255, 0.77254903, 1, 0.49803922)
 theme_override_font_sizes/font_size = 18
 text = "4321"
+
+[node name="StallLabel" type="Label" parent="MarginContainer" unique_id=767008031]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_color = Color(0.85490197, 0, 0, 0.6392157)
+theme_override_colors/font_shadow_color = Color(0.24705882, 0, 0, 0.6431373)
+theme_override_font_sizes/font_size = 24
+text = "STALL"

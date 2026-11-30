@@ -64,6 +64,9 @@ var incidence: float:
 		return rad_to_deg(object.rotation.x)
 
 
+var stall: bool = false
+
+
 # methods
 
 func _ready() -> void:
@@ -121,20 +124,20 @@ func apply_correcting_yaw() -> void:
 func calc_coeffs() -> void:
 	# aerodynamic velocity
 	vinf = global_basis * vinf_local
+
 	# angle of attack
-	var vel = object.linear_velocity.normalized()
-	var forward = (global_basis * Vector3.FORWARD).normalized()
-	var angulo_rad = atan2(
-		Vector3.RIGHT.dot(forward.cross(vel)),
-		forward.dot(vel)
-	)
-	aoa = -rad_to_deg(angulo_rad) + wing_incidence
+	var vel_local = (object.global_basis.inverse() * object.linear_velocity).normalized()
+	var vel_local_yz = (vel_local - vel_local * Vector3.RIGHT).normalized()
+	var aoa_rad: float = vel_local_yz.signed_angle_to(Vector3.FORWARD, Vector3.RIGHT)
+	aoa = rad_to_deg(aoa_rad) + wing_incidence
+	stall = aoa >= amax
+
 	# coeffs
 	if aoa < -90 or aoa > 90:
 		CL = 0.1
 		CDi = 0
 		CD = 0.3
-		CM = -0.2
+		CM = -aoa * 0.01 # reestabilizing attempt
 	else:
 		# CL
 		calculate_cl()
@@ -201,7 +204,7 @@ func apply_ground_effect() -> void:
 	var speed := vinf.length()
 	if speed > 1.0 and speed < 100:
 		var h_ge: float = (global_position - ground_effect_detector.get_collision_point()).y
-		h_ge = max(0.2, h_ge*0.1)
+		h_ge = max(0.2, h_ge*0.3)
 		var r: float = round(h_ge/wing_span*10000)/10000
 
 		#  effect on CD

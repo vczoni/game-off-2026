@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://c46fg58kig25x"]
+
+[ext_resource type="PackedScene" uid="uid://c0igbc1ddmj2e" path="res://scenes/ui/title_screen.tscn" id="1_72ix8"]
+[ext_resource type="Script" uid="uid://dv0k2g1h24kng" path="res://scenes/levels/main.gd" id="1_u81e1"]
+[ext_resource type="PackedScene" uid="uid://co6nrb4ua7jr6" path="res://scenes/player/player.tscn" id="2_u81e1"]
+[ext_resource type="Script" uid="uid://doxoxqdpl32be" path="res://scripts/camera_follow.gd" id="3_b6bv0"]
+[ext_resource type="PackedScene" uid="uid://dnxw64l7fwc58" path="res://scenes/ui/hud.tscn" id="5_vkq25"]
+[ext_resource type="Script" uid="uid://cksc1tx4nucst" path="res://scenes/levels/fade_to_black.gd" id="6_b6bv0"]
+[ext_resource type="PackedScene" uid="uid://djrk2waipoqvb" path="res://scenes/ui/pause_screen.tscn" id="6_ubwgw"]
+[ext_resource type="PackedScene" uid="uid://djx76ixyetwnp" path="res://scenes/ui/controls.tscn" id="7_rssyh"]
+[ext_resource type="PackedScene" uid="uid://xdmilwqnkjmu" path="res://scenes/ui/crashed_screen.tscn" id="8_7lrji"]
+[ext_resource type="PackedScene" uid="uid://dalxdi08w3s4p" path="res://scenes/ui/landed_screen.tscn" id="9_rssyh"]
+[ext_resource type="PackedScene" uid="uid://duf0kpwq2qpsu" path="res://scenes/ui/level_titles.tscn" id="10_2xkjh"]
+[ext_resource type="Terrain3DAssets" uid="uid://bn4s8lgsrfm2u" path="res://resources/new_terrain_3d_assets.tres" id="12_2xkjh"]
+[ext_resource type="PackedScene" uid="uid://c6anslygwm3mp" path="res://scenes/levels/player_placeholder.tscn" id="13_dj21o"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_hwp66"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"ground_level": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null,
+&"region_blend": null,
+&"world_background_noise": null,
+&"world_noise_fragment_normals": null,
+&"world_noise_height": null,
+&"world_noise_lod_distance": null,
+&"world_noise_max_octaves": null,
+&"world_noise_min_octaves": null,
+&"world_noise_offset": null,
+&"world_noise_scale": null
+}
+world_background = 2
+show_checkered = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2xkjh"]
+albedo_color = Color(0.22670749, 0.22670749, 0.22670746, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dj21o"]
+albedo_color = Color(0.043020323, 0.5765887, 5.7756904e-07, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ui35"]
+albedo_color = Color(0.22670749, 0.22670749, 0.22670746, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y56qp"]
+albedo_color = Color(0.043020323, 0.5765887, 5.7756904e-07, 1)
+
+[node name="Main" type="Node3D" unique_id=1361758512]
+script = ExtResource("1_u81e1")
+game_state = 1
+initial_level_id = 3
+
+[node name="Player" parent="." unique_id=1441651900 instance=ExtResource("2_u81e1")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0)
+
+[node name="Marker3D" type="Marker3D" parent="Player" unique_id=1238694124]
+transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 1.0000001, 0, 0.7, 0.7)
+
+[node name="CameraFollow" type="Camera3D" parent="." unique_id=1306340326 node_paths=PackedStringArray("target")]
+process_mode = 3
+near = 0.25
+script = ExtResource("3_b6bv0")
+target = NodePath("../Player/Marker3D")
+camera_distance_y = 2.5
+camera_distance_z = 3.0
+metadata/_custom_type_script = "uid://doxoxqdpl32be"
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=572803913]
+process_mode = 3
+
+[node name="HUD" parent="UI" unique_id=577149172 instance=ExtResource("5_vkq25")]
+
+[node name="LevelHUD" parent="UI" unique_id=543672355 instance=ExtResource("10_2xkjh")]
+
+[node name="TitleScreen" parent="UI" unique_id=549713831 instance=ExtResource("1_72ix8")]
+
+[node name="PauseScreen" parent="UI" unique_id=563543326 instance=ExtResource("6_ubwgw")]
+
+[node name="Controls" parent="UI" unique_id=201467448 instance=ExtResource("7_rssyh")]
+
+[node name="CrashedScreen" parent="UI" unique_id=1319371217 instance=ExtResource("8_7lrji")]
+
+[node name="LandedScreen" parent="UI" unique_id=863398750 instance=ExtResource("9_rssyh")]
+
+[node name="FadeToBlack" type="ColorRect" parent="UI" unique_id=146952583]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("6_b6bv0")
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=863335931 node_paths=PackedStringArray("collision_target")]
+data_directory = "res://assets/terrain3d"
+material = SubResource("Terrain3DMaterial_hwp66")
+assets = ExtResource("12_2xkjh")
+collision_target = NodePath("../Player")
+collision_layer = 4
+cull_margin = 973.5
+displacement_sharpness = 0.5
+show_checkered = true
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="LandingPads" type="Node3D" parent="." unique_id=1924334930]
+
+[node name="LandingPad1" type="Node3D" parent="LandingPads" unique_id=1573170871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 41)
+
+[node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad1" unique_id=743862278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4499998, -54)
+material_override = SubResource("StandardMaterial3D_2xkjh")
+use_collision = true
+collision_mask = 0
+size = Vector3(8, 3, 100)
+
+[node name="Field" type="CSGBox3D" parent="LandingPads/LandingPad1" unique_id=2071837318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -54.5)
+material_override = SubResource("StandardMaterial3D_dj21o")
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(20, 3, 110)
+
+[node name="LandingPad2" type="Node3D" parent="LandingPads" unique_id=1188661497]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -200, 40, -350)
+
+[node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad2" unique_id=379620387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, -79.108)
+material_override = SubResource("StandardMaterial3D_6ui35")
+use_collision = true
+collision_mask = 0
+size = Vector3(10, 3, 152.217)
+
+[node name="Field" type="CSGBox3D" parent="LandingPads/LandingPad2" unique_id=93584449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -78.338135)
+material_override = SubResource("StandardMaterial3D_y56qp")
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(80, 3, 159.67627)
+
+[node name="LandingPad3" type="Node3D" parent="LandingPads" unique_id=390936571]
+transform = Transform3D(0.9465574, 0, -0.32253537, 0, 1, 0, 0.32253537, 0, 0.9465574, 343.2532, 144.65234, 211.83852)
+
+[node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad3" unique_id=512702966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0517578e-05, -0.44999695, -44.05835)
+material_override = SubResource("StandardMaterial3D_2xkjh")
+use_collision = true
+collision_mask = 0
+size = Vector3(8, 3, 80.1167)
+
+[node name="Field" type="CSGBox3D" parent="LandingPads/LandingPad3" unique_id=414101642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -42.706078)
+material_override = SubResource("StandardMaterial3D_dj21o")
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(20, 3, 86.41211)
+
+[node name="PlayerPlaceholder" parent="LandingPads/LandingPad3" unique_id=2005679955 instance=ExtResource("13_dj21o")]
+transform = Transform3D(0.86602527, 0, -0.49999997, 0, 1, 0, 0.49999997, 0, 0.86602527, -400, 220, -60)
+player_initial_speed = 40

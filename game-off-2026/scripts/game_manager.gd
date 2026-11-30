@@ -46,6 +46,8 @@ func enter_state(new_state: GameState) -> void:
 	if new_state == GameState.PLAYING:
 		get_tree().paused = false
 		main.unpause_game()
+		if state == GameState.TITLE_SCREEN:
+			main.present_level_label()
 	elif new_state == GameState.PAUSED:
 		get_tree().paused = true
 		main.pause_game()

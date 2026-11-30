@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://rmcmu2ugnlxy"]
+
+[ext_resource type="PackedScene" uid="uid://c6anslygwm3mp" path="res://scenes/levels/player_placeholder.tscn" id="1_up1bk"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_m802k"]
+sky_top_color = Color(0.27243727, 0.42756537, 0.78860486, 1)
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_bottom_color = Color(0.11420489, 0.19369903, 0.16683114, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_i2aat"]
+sky_material = SubResource("ProceduralSkyMaterial_m802k")
+
+[sub_resource type="Environment" id="Environment_2djvx"]
+background_mode = 2
+sky = SubResource("Sky_i2aat")
+glow_enabled = true
+
+[node name="Level02" type="Node3D" unique_id=1607144079]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=529221567]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1364744447]
+environment = SubResource("Environment_2djvx")
+
+[node name="PlayerPlaceholder" parent="." unique_id=2005679955 instance=ExtResource("1_up1bk")]
+transform = Transform3D(-0.67037916, 0, -0.7420188, 0, 1, 0, 0.7420188, 0, -0.67037916, -661.4011, 700, -251.05661)
+player_initial_speed = 30

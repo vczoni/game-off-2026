@@ -18,6 +18,9 @@ extends CanvasLayer
 @onready var best_landing_bonus_label = $MarginContainer/VBoxContainer/PanelScore/ScoreMetrics/LandingBonusBestValue
 @onready var best_score_label = $MarginContainer/VBoxContainer/PanelScore/ScoreMetrics/ScoreBestValue
 
+# stall
+@onready var stall_label = $MarginContainer/StallLabel
+
 
 # values
 
@@ -57,3 +60,9 @@ func update_best_landing_bonus(level_id: int) -> void:
 func update_best_score(level_id: int) -> void:
 	var score: int = GameScores.get_best_score(level_id)
 	best_score_label.text = str(score)
+
+
+# stall
+
+func toggle_stall(stall_label_visible: bool) -> void:
+	stall_label.visible = stall_label_visible

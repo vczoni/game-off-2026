@@ -20,7 +20,7 @@ theme_override_constants/margin_bottom = 20
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer2" unique_id=1946894605]
 layout_mode = 2
-color = Color(1, 1, 1, 0.6431373)
+color = Color(0.13682577, 0.13682574, 0.13682571, 0.6431373)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1166595491]
 anchors_preset = 15

@@ -11,6 +11,27 @@
 [ext_resource type="PackedScene" uid="uid://xdmilwqnkjmu" path="res://scenes/ui/crashed_screen.tscn" id="8_7lrji"]
 [ext_resource type="PackedScene" uid="uid://dalxdi08w3s4p" path="res://scenes/ui/landed_screen.tscn" id="9_rssyh"]
 [ext_resource type="PackedScene" uid="uid://duf0kpwq2qpsu" path="res://scenes/ui/level_titles.tscn" id="10_2xkjh"]
+[ext_resource type="Terrain3DMaterial" uid="uid://ccvn15t8km0ft" path="res://demo/data/M_terrain.tres" id="12_dj21o"]
+[ext_resource type="Terrain3DAssets" uid="uid://dal3jhw6241qg" path="res://demo/data/assets.tres" id="13_6ui35"]
+[ext_resource type="Script" uid="uid://d38x7c5n1milt" path="res://scenes/levels/landing_pad.gd" id="14_6ui35"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2xkjh"]
+albedo_color = Color(0.22670749, 0.22670749, 0.22670746, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sv52t"]
+albedo_color = Color(0.043020323, 0.5765887, 5.7756904e-07, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ui35"]
+albedo_color = Color(0.22670749, 0.22670749, 0.22670746, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7exfm"]
+albedo_color = Color(0.043020323, 0.5765887, 5.7756904e-07, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dj21o"]
+albedo_color = Color(0.043020323, 0.5765887, 5.7756904e-07, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y56qp"]
+albedo_color = Color(0.043020323, 0.5765887, 5.7756904e-07, 1)
 
 [node name="Main" type="Node3D" unique_id=1361758512]
 script = ExtResource("1_u81e1")
@@ -24,6 +45,8 @@ transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 1.0000001, 0, 
 
 [node name="CameraFollow" type="Camera3D" parent="." unique_id=1306340326 node_paths=PackedStringArray("target")]
 process_mode = 3
+near = 0.25
+far = 16000.0
 script = ExtResource("3_b6bv0")
 target = NodePath("../Player/Marker3D")
 camera_distance_y = 2.5
@@ -36,7 +59,6 @@ process_mode = 3
 [node name="HUD" parent="UI" unique_id=577149172 instance=ExtResource("5_vkq25")]
 
 [node name="LevelHUD" parent="UI" unique_id=543672355 instance=ExtResource("10_2xkjh")]
-visible = false
 
 [node name="TitleScreen" parent="UI" unique_id=549713831 instance=ExtResource("1_72ix8")]
 
@@ -57,3 +79,95 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 script = ExtResource("6_b6bv0")
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=863335931 node_paths=PackedStringArray("collision_target")]
+data_directory = "res://assets/terrain3d"
+material = ExtResource("12_dj21o")
+assets = ExtResource("13_6ui35")
+collision_target = NodePath("../Player")
+collision_layer = 4
+cull_margin = 2000.0
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="LandingPads" type="Node3D" parent="." unique_id=1924334930]
+
+[node name="LandingPad1" type="Node3D" parent="LandingPads" unique_id=1934875946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 41)
+script = ExtResource("14_6ui35")
+metadata/_custom_type_script = "uid://d38x7c5n1milt"
+
+[node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad1" unique_id=743862278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4499998, -54)
+material_override = SubResource("StandardMaterial3D_2xkjh")
+use_collision = true
+collision_mask = 0
+size = Vector3(8, 3, 100)
+
+[node name="Field" type="CSGBox3D" parent="LandingPads/LandingPad1" unique_id=2071837318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -54.5)
+material_override = SubResource("StandardMaterial3D_sv52t")
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(20, 3, 110)
+
+[node name="LandingPad2" type="Node3D" parent="LandingPads" unique_id=1884671032]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -200, 40, -350)
+script = ExtResource("14_6ui35")
+metadata/_custom_type_script = "uid://d38x7c5n1milt"
+
+[node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad2" unique_id=379620387]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, -79.108)
+material_override = SubResource("StandardMaterial3D_6ui35")
+use_collision = true
+collision_mask = 0
+size = Vector3(10, 3, 152.217)
+
+[node name="Field" type="CSGBox3D" parent="LandingPads/LandingPad2" unique_id=93584449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -78.338135)
+material_override = SubResource("StandardMaterial3D_7exfm")
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(80, 3, 159.67627)
+
+[node name="LandingPad3" type="Node3D" parent="LandingPads" unique_id=40609297]
+transform = Transform3D(0.9465574, 0, -0.32253537, 0, 1, 0, 0.32253537, 0, 0.9465574, 343.2532, 147.21811, 211.83852)
+script = ExtResource("14_6ui35")
+metadata/_custom_type_script = "uid://d38x7c5n1milt"
+
+[node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad3" unique_id=512702966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0517578e-05, -0.44999695, -44.05835)
+material_override = SubResource("StandardMaterial3D_2xkjh")
+use_collision = true
+collision_mask = 0
+size = Vector3(8, 3, 80.1167)
+
+[node name="Field" type="CSGBox3D" parent="LandingPads/LandingPad3" unique_id=414101642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -42.706078)
+material_override = SubResource("StandardMaterial3D_dj21o")
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(20, 3, 86.41211)
+
+[node name="LandingPad4" type="Node3D" parent="LandingPads" unique_id=2064736053]
+transform = Transform3D(-0.018679827, 0, -0.99982554, 0, 1, 0, 0.99982554, 0, -0.018679827, 201.62274, 56.37863, 431.55664)
+script = ExtResource("14_6ui35")
+metadata/_custom_type_script = "uid://d38x7c5n1milt"
+
+[node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad4" unique_id=689064641]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, -79.108)
+material_override = SubResource("StandardMaterial3D_6ui35")
+use_collision = true
+collision_mask = 0
+size = Vector3(10, 3, 152.217)
+
+[node name="Field" type="CSGBox3D" parent="LandingPads/LandingPad4" unique_id=1799981790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -78.338135)
+material_override = SubResource("StandardMaterial3D_y56qp")
+use_collision = true
+collision_layer = 4
+collision_mask = 0
+size = Vector3(80, 3, 159.67627)

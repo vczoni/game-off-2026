@@ -8,7 +8,7 @@
 [ext_resource type="FontFile" uid="uid://btjf4l1ct8ndq" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="6_75vfm"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rssyh"]
-friction = 0.35
+friction = 0.55
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c113o"]
 points = PackedVector3Array(0.45, 0, 0.65, 0.45, 0, -0.65, -1.6, 1.23, -3.43, -1, 1.23, -3.43, 1.62, 1.23, 0, -1, 1.23, 3.43, -1.6, 1.23, 3.43, -1.615, 0.76, 0, -1.655, 1.23, 0)
@@ -64,7 +64,8 @@ object = NodePath("..")
 wing_area = 7.6
 wing_incidence = 3.0
 chord = 1.0
-yaw_intensity = 850.0
+pitch_back_intensity = 300.0
+pitch_forward_intensity = 80.0
 metadata/_custom_type_script = "uid://b8dk4b3c1wp3k"
 
 [node name="RayCast3D" type="RayCast3D" parent="Aerodynamics" unique_id=1148700080]
