@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://djrk2waipoqvb"]
 
 [ext_resource type="Script" uid="uid://biva6h4y34s5k" path="res://scenes/ui/play_button.gd" id="1_milqs"]
+[ext_resource type="Script" uid="uid://5mddph8apim" path="res://scenes/ui/menu_screen.gd" id="1_wrw5x"]
 [ext_resource type="Theme" uid="uid://dg273to6xo66o" path="res://resources/theme1.tres" id="1_xceqw"]
 [ext_resource type="FontFile" uid="uid://btjf4l1ct8ndq" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="2_nxavn"]
 [ext_resource type="Script" uid="uid://ch1mxahxaelyc" path="res://scenes/ui/controls_button.gd" id="4_nxavn"]
+[ext_resource type="Script" uid="uid://bndookpsvhlrj" path="res://scenes/ui/level_selection_button.gd" id="6_oc7jr"]
 
-[node name="PauseScreen" type="CanvasLayer" unique_id=549713831]
+[node name="PauseScreen" type="CanvasLayer" unique_id=1636012711 node_paths=PackedStringArray("first_focus_button", "level_selection_button")]
+script = ExtResource("1_wrw5x")
+first_focus_button = NodePath("MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer/PlayButton")
+level_selection_button = NodePath("MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer/LevelSelectionButton")
+metadata/_custom_type_script = "uid://5mddph8apim"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=410759209]
 anchors_preset = 15
@@ -47,25 +53,25 @@ theme_override_constants/separation = 20
 
 [node name="PlayButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer" unique_id=371801331]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("1_xceqw")
 text = "CONTINUE"
 script = ExtResource("1_milqs")
 
 [node name="ControlsButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer" unique_id=337770066]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("1_xceqw")
 text = "CONTROLS"
 script = ExtResource("4_nxavn")
 
-[node name="ScoreboardButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer" unique_id=577644178]
+[node name="LevelSelectionButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer" unique_id=577644178]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("1_xceqw")
-text = "SCOREBOARD"
-
-[node name="MainMenuButton" type="Button" parent="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer" unique_id=452598868]
-layout_mode = 2
-theme = ExtResource("1_xceqw")
-text = "MAIN MENU"
+text = "SELECT LEVEL"
+script = ExtResource("6_oc7jr")
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer/PlayButton" to="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer/PlayButton" method="_on_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer/ControlsButton" to="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer/ControlsButton" method="_on_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer/LevelSelectionButton" to="MarginContainer/VBoxContainer/ButtonContainer/VBoxContainer/LevelSelectionButton" method="_on_pressed"]

@@ -9,9 +9,12 @@
 [ext_resource type="PackedScene" uid="uid://djrk2waipoqvb" path="res://scenes/ui/pause_screen.tscn" id="6_ubwgw"]
 [ext_resource type="PackedScene" uid="uid://djx76ixyetwnp" path="res://scenes/ui/controls.tscn" id="7_rssyh"]
 [ext_resource type="PackedScene" uid="uid://xdmilwqnkjmu" path="res://scenes/ui/crashed_screen.tscn" id="8_7lrji"]
+[ext_resource type="PackedScene" uid="uid://it1x7d71yu0e" path="res://scenes/ui/level_selection.tscn" id="9_7exfm"]
 [ext_resource type="PackedScene" uid="uid://dalxdi08w3s4p" path="res://scenes/ui/landed_screen.tscn" id="9_rssyh"]
 [ext_resource type="PackedScene" uid="uid://duf0kpwq2qpsu" path="res://scenes/ui/level_titles.tscn" id="10_2xkjh"]
+[ext_resource type="PackedScene" uid="uid://bp5jxy2phua5n" path="res://scenes/ui/credits.tscn" id="11_y56qp"]
 [ext_resource type="Terrain3DMaterial" uid="uid://ccvn15t8km0ft" path="res://demo/data/M_terrain.tres" id="12_dj21o"]
+[ext_resource type="PackedScene" uid="uid://02w4ko0koevm" path="res://scenes/ui/game_over_screen.tscn" id="12_sv52t"]
 [ext_resource type="Terrain3DAssets" uid="uid://dal3jhw6241qg" path="res://demo/data/assets.tres" id="13_6ui35"]
 [ext_resource type="Script" uid="uid://d38x7c5n1milt" path="res://scenes/levels/landing_pad.gd" id="14_6ui35"]
 
@@ -36,7 +39,6 @@ albedo_color = Color(0.043020323, 0.5765887, 5.7756904e-07, 1)
 [node name="Main" type="Node3D" unique_id=1361758512]
 script = ExtResource("1_u81e1")
 game_state = 1
-initial_level_id = 3
 
 [node name="Player" parent="." unique_id=1441651900 instance=ExtResource("2_u81e1")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0)
@@ -67,9 +69,15 @@ process_mode = 3
 
 [node name="Controls" parent="UI" unique_id=201467448 instance=ExtResource("7_rssyh")]
 
+[node name="LevelSelection" parent="UI" unique_id=218036717 instance=ExtResource("9_7exfm")]
+
 [node name="CrashedScreen" parent="UI" unique_id=1319371217 instance=ExtResource("8_7lrji")]
 
 [node name="LandedScreen" parent="UI" unique_id=863398750 instance=ExtResource("9_rssyh")]
+
+[node name="Credits" parent="UI" unique_id=1516477577 instance=ExtResource("11_y56qp")]
+
+[node name="GameOver" parent="UI" unique_id=1087133247 instance=ExtResource("12_sv52t")]
 
 [node name="FadeToBlack" type="ColorRect" parent="UI" unique_id=146952583]
 process_mode = 3

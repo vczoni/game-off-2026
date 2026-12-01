@@ -1,4 +1,4 @@
-extends CanvasLayer
+extends MenuScreen
 
 
 @onready var score_label = \

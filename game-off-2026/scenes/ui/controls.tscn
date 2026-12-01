@@ -1,11 +1,15 @@
 [gd_scene format=3 uid="uid://djx76ixyetwnp"]
 
+[ext_resource type="Script" uid="uid://5mddph8apim" path="res://scenes/ui/menu_screen.gd" id="1_3pdhv"]
 [ext_resource type="FontFile" uid="uid://btjf4l1ct8ndq" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="1_wqeuo"]
 [ext_resource type="Texture2D" uid="uid://cm03jnv064x6j" path="res://assets/controles.png" id="2_wrk7y"]
 [ext_resource type="Theme" uid="uid://dg273to6xo66o" path="res://resources/theme1.tres" id="3_l7mrp"]
 [ext_resource type="Script" uid="uid://jj3woynhbj4g" path="res://scenes/ui/return_button.gd" id="4_wrk7y"]
 
-[node name="Controls" type="CanvasLayer" unique_id=201467448]
+[node name="Controls" type="CanvasLayer" unique_id=218036717 node_paths=PackedStringArray("first_focus_button")]
+script = ExtResource("1_3pdhv")
+first_focus_button = NodePath("MarginContainer/VBoxContainer/ReturnButton")
+metadata/_custom_type_script = "uid://5mddph8apim"
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=11386247]
 anchors_preset = 15
@@ -63,7 +67,6 @@ layout_mode = 2
 size_flags_horizontal = 0
 theme = ExtResource("3_l7mrp")
 text = "GO BACK"
-alignment = 0
 script = ExtResource("4_wrk7y")
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/ReturnButton" to="MarginContainer/VBoxContainer/ReturnButton" method="_on_pressed"]

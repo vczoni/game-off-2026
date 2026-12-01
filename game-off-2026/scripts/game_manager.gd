@@ -12,12 +12,34 @@ enum GameState {
 	CONTROLS,
 	CRASHED,
 	LEVEL_COMPLETE,
+	LEVEL_SELECTION,
+	GAME_OVER,
 	CREDITS,
 }
 
 var state: GameState
 var last_state: GameState
+var level_selection_enabled: bool = false
 var main: Node
+
+
+# Level paths
+
+class LevelPathInfo:
+	var level_name: String
+	var level_path: String
+
+	func _init(name: String, path: String) -> void:
+		level_name = name
+		level_path = path
+
+
+var level_paths: Array = [
+	LevelPathInfo.new("LEVEL 1", "res://scenes/levels/level_01.tscn"),
+	LevelPathInfo.new("LEVEL 2", "res://scenes/levels/level_02.tscn"),
+	LevelPathInfo.new("LEVEL 3", "res://scenes/levels/level_03.tscn"),
+	LevelPathInfo.new("LEVEL 4", "res://scenes/levels/level_04.tscn"),
+]
 
 
 # functions
@@ -36,7 +58,12 @@ func start_game() -> void:
 
 
 func restart_soft() -> void:
+	main.change_level(1)
 	enter_state(GameState.TITLE_SCREEN)
+
+
+func game_over() -> void:
+	enter_state(GameState.GAME_OVER)
 
 
 func enter_state(new_state: GameState) -> void:
@@ -53,6 +80,17 @@ func enter_state(new_state: GameState) -> void:
 		main.pause_game()
 	elif new_state == GameState.CONTROLS:
 		main.show_control()
+	elif new_state == GameState.CREDITS:
+		if state == GameState.GAME_OVER:
+			main.change_level(1)
+			state = GameState.TITLE_SCREEN
+			get_tree().paused = true
+		main.show_credits()
+	elif new_state == GameState.GAME_OVER:
+		level_selection_enabled = true
+		main.show_game_over()
+	elif new_state == GameState.LEVEL_SELECTION:
+		main.show_level_selection()
 	elif new_state == GameState.CRASHED:
 		get_tree().paused = false
 		main.crash_routine()
@@ -73,6 +111,14 @@ func pause_routine() -> void:
 
 func controls_screen_routine() -> void:
 	enter_state(GameState.CONTROLS)
+
+
+func credits_screen_routine() -> void:
+	enter_state(GameState.CREDITS)
+
+
+func level_selection_routine() -> void:
+	enter_state(GameState.LEVEL_SELECTION)
 
 
 func land_routine() -> void:
@@ -110,8 +156,13 @@ func is_crashed() -> bool:
 func is_landed() -> bool:
 	return state == GameState.LEVEL_COMPLETE
 
+func is_on_ui() -> bool:
+	return state in [GameState.CONTROLS, GameState.CREDITS, GameState.LEVEL_SELECTION]
 
 # level handling
 
 func next_level() -> void:
 	main.next_level()
+
+func goto_level(level_id) -> void:
+	main.change_level(level_id)

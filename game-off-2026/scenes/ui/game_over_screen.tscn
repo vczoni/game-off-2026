@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://02w4ko0koevm"]
+
+[ext_resource type="Script" uid="uid://5mddph8apim" path="res://scenes/ui/menu_screen.gd" id="1_xra47"]
+[ext_resource type="FontFile" uid="uid://btjf4l1ct8ndq" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="2_ndg0r"]
+[ext_resource type="Theme" uid="uid://dg273to6xo66o" path="res://resources/theme1.tres" id="3_q5i70"]
+[ext_resource type="Script" uid="uid://6elv2rvflnjm" path="res://scenes/ui/main_menu_button.gd" id="4_ndg0r"]
+[ext_resource type="Script" uid="uid://cyavnv8w8nxp0" path="res://scenes/ui/credits_button.gd" id="5_ndg0r"]
+
+[node name="GameOver" type="CanvasLayer" unique_id=1087133247 node_paths=PackedStringArray("first_focus_button")]
+script = ExtResource("1_xra47")
+first_focus_button = NodePath("ColorRect/VBoxContainer/MainMenuButton")
+metadata/_custom_type_script = "uid://5mddph8apim"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1025639025]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5372549)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect" unique_id=429491956]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -379.5
+offset_top = -138.0
+offset_right = 379.5
+offset_bottom = 159.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_ndg0r")
+theme_override_font_sizes/normal_font_size = 72
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=407375342]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -95.0
+offset_right = 108.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MainMenuButton" type="Button" parent="ColorRect/VBoxContainer" unique_id=1930428495]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("3_q5i70")
+text = "MAIN MENU"
+script = ExtResource("4_ndg0r")
+
+[node name="CreditsButton" type="Button" parent="ColorRect/VBoxContainer" unique_id=740990795]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("3_q5i70")
+text = "CREDITS
+"
+script = ExtResource("5_ndg0r")
+
+[connection signal="pressed" from="ColorRect/VBoxContainer/MainMenuButton" to="ColorRect/VBoxContainer/MainMenuButton" method="_on_pressed"]
+[connection signal="pressed" from="ColorRect/VBoxContainer/CreditsButton" to="ColorRect/VBoxContainer/CreditsButton" method="_on_pressed"]

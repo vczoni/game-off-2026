@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bp5jxy2phua5n"]
+
+[ext_resource type="FontFile" uid="uid://btjf4l1ct8ndq" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="1_oap8i"]
+[ext_resource type="Script" uid="uid://5mddph8apim" path="res://scenes/ui/menu_screen.gd" id="1_pqmjv"]
+[ext_resource type="Theme" uid="uid://dg273to6xo66o" path="res://resources/theme1.tres" id="3_e5ls7"]
+[ext_resource type="Script" uid="uid://jj3woynhbj4g" path="res://scenes/ui/return_button.gd" id="4_e5ls7"]
+
+[node name="Credits" type="CanvasLayer" unique_id=1640244265 node_paths=PackedStringArray("first_focus_button")]
+script = ExtResource("1_pqmjv")
+first_focus_button = NodePath("ColorRect/ReturnButton")
+metadata/_custom_type_script = "uid://5mddph8apim"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1025639025]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorRect" unique_id=429491956]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -379.5
+offset_top = -295.5
+offset_right = 379.5
+offset_bottom = 295.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("1_oap8i")
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "[color=#FFA500][b]Game Design & Original Sound Effects[/b][/color]
+Victor Zoni and Pedro Monastero
+
+[color=#FFA500][b]Game Development[/b][/color]
+Victor Zoni — programming, gameplay systems, level design, flight and landing mechanics.
+
+[color=#FFA500][b]Additional Sound Effect[/b][/color]
+“Wind Ambience (Looping)” by jackyyang09 — Freesound, CC BY 4.0
+https://freesound.org/people/jackyyang09/sounds/476849/
+
+Original recording by Glaneur de sons:
+https://freesound.org/people/Glaneur%20de%20sons/sounds/104952/
+
+[color=#FFA500][b]3D Asset[/b][/color]
+“Hang Glider - Low Poly” by calebcram — Sketchfab, CC Attribution
+https://sketchfab.com/3d-models/hang-glider-low-poly-0452c969d0bc44ff8de463e0b94dfb67
+License: https://creativecommons.org/licenses/by/4.0/
+
+[color=#FFA500][b]Terrain Material[/b][/color]
+Terrain3D demo material
+
+[color=#a0fffe][b]Thank you for playing our game![/b][/color]"
+horizontal_alignment = 1
+
+[node name="ReturnButton" type="Button" parent="ColorRect" unique_id=1930428495]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 584.0
+offset_right = 226.0
+offset_bottom = 611.0
+mouse_filter = 2
+theme = ExtResource("3_e5ls7")
+text = "GO BACK"
+script = ExtResource("4_e5ls7")
+
+[connection signal="pressed" from="ColorRect/ReturnButton" to="ColorRect/ReturnButton" method="_on_pressed"]

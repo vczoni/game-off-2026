@@ -127,7 +127,7 @@ func enter_state(new_state: LandingState) -> void:
 		fadeout_bonus_label()
 
 	# set new state
-	prints("old:", LandingState.find_key(state), "\tnew:", LandingState.find_key(new_state))
+	#prints("old:", LandingState.find_key(state), "\tnew:", LandingState.find_key(new_state))
 	state = new_state
 
 

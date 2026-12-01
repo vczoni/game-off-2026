@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://it1x7d71yu0e"]
+
+[ext_resource type="Script" uid="uid://5mddph8apim" path="res://scenes/ui/menu_screen.gd" id="1_yssoo"]
+[ext_resource type="FontFile" uid="uid://btjf4l1ct8ndq" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="2_hg3rx"]
+[ext_resource type="Theme" uid="uid://dg273to6xo66o" path="res://resources/theme1.tres" id="4_iwede"]
+[ext_resource type="Script" uid="uid://crfdomqhed1fx" path="res://scenes/ui/level_selector_button.gd" id="4_yssoo"]
+[ext_resource type="Script" uid="uid://jj3woynhbj4g" path="res://scenes/ui/return_button.gd" id="5_tjon8"]
+
+[node name="LevelSelection" type="CanvasLayer" unique_id=218036717 node_paths=PackedStringArray("first_focus_button")]
+script = ExtResource("1_yssoo")
+first_focus_button = NodePath("MarginContainer/VBoxContainer/MarginContainer/GridContainer/Button1")
+metadata/_custom_type_script = "uid://5mddph8apim"
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=11386247]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer2" unique_id=1946894605]
+layout_mode = 2
+color = Color(0.13682577, 0.13682574, 0.13682571, 0.6431373)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1166595491]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1296513558]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1044628959]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5254902, 0.5568628, 0.5882353, 1)
+theme_override_fonts/font = ExtResource("2_hg3rx")
+theme_override_font_sizes/font_size = 72
+text = "LEVEL SELECTION"
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1084125652]
+custom_minimum_size = Vector2(0, 454.5)
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 40
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer/MarginContainer" unique_id=987151357]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 15
+columns = 3
+
+[node name="Button1" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=1711711614]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme = ExtResource("4_iwede")
+theme_override_colors/font_color = Color(0.7102204, 0.92137307, 0.92952216, 1)
+theme_override_font_sizes/font_size = 64
+text = "LEVEL 1"
+script = ExtResource("4_yssoo")
+metadata/_custom_type_script = "uid://crfdomqhed1fx"
+
+[node name="Button2" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=1913358795]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme = ExtResource("4_iwede")
+theme_override_colors/font_color = Color(0.7102204, 0.92137307, 0.92952216, 1)
+theme_override_font_sizes/font_size = 64
+text = "LEVEL 2"
+script = ExtResource("4_yssoo")
+level_id = 2
+metadata/_custom_type_script = "uid://crfdomqhed1fx"
+
+[node name="Button3" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=2133295371]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme = ExtResource("4_iwede")
+theme_override_colors/font_color = Color(0.7102204, 0.92137307, 0.92952216, 1)
+theme_override_font_sizes/font_size = 64
+text = "LEVEL 3"
+script = ExtResource("4_yssoo")
+level_id = 3
+metadata/_custom_type_script = "uid://crfdomqhed1fx"
+
+[node name="Button4" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=484116443]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme = ExtResource("4_iwede")
+theme_override_colors/font_color = Color(0.7102204, 0.92137307, 0.92952216, 1)
+theme_override_font_sizes/font_size = 64
+text = "LEVEL 4"
+script = ExtResource("4_yssoo")
+level_id = 4
+metadata/_custom_type_script = "uid://crfdomqhed1fx"
+
+[node name="ReturnButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=415978117]
+process_mode = 3
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme = ExtResource("4_iwede")
+text = "GO BACK"
+script = ExtResource("5_tjon8")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/ReturnButton" to="MarginContainer/VBoxContainer/ReturnButton" method="_on_pressed"]

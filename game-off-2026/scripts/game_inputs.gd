@@ -29,11 +29,15 @@ func _physics_process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	# pause
 	if event.is_action_pressed("pause"):
-		GameManager.pause_routine()
+		if GameManager.is_playing():
+			GameManager.pause_routine()
+		elif GameManager.is_on_ui():
+			GameManager.go_back()
 
-	# reset
-	if event.is_action_pressed("reset") and GameManager.is_playing():
-		request_reset()
+	# esc
+	if event.is_action_pressed("reset"):
+		if GameManager.is_playing():
+			request_reset()
 
 	# trim
 	if event.is_action_pressed("set_trim") and GameManager.is_playing():

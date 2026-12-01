@@ -65,6 +65,7 @@ func init_player() -> void:
 	initial_transform = global_transform
 	center_of_mass.z += cg_trans_trim
 	initial_cg = center_of_mass
+	angular_velocity = Vector3.ZERO
 	reset_cg_trim()
 	lock_rotation = false
 	cg_range.position.y = center_of_mass.y

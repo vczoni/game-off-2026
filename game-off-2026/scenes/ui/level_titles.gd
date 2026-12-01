@@ -5,9 +5,9 @@ extends CanvasLayer
 @onready var faded_title: Label = $MarginContainer/FadedTitle
 
 
-func present_faded_title(level_id: int, title_duration: float = 2.0) -> void:
-	top_title.text = "LEVEL %d" % level_id
-	faded_title.text = "LEVEL %d" % level_id
+func present_faded_title(level_name: String, title_duration: float = 2.0) -> void:
+	top_title.text = level_name
+	faded_title.text = level_name
 
 	faded_title.show()
 	top_title.hide()
