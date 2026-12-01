@@ -7,6 +7,7 @@ signal player_crashed
 
 @export var player: Player
 @export var min_crash_velocity_kph: float = 30.0
+@export var wheel_audio: AudioStreamPlayer3D
 
 
 @onready var approaching_sensor: RayCast3D = $ApproachingSensor
@@ -28,6 +29,14 @@ enum LandingState {
 	CRASHED,
 	LANDED,
 }
+
+
+const GROUNDED_STATES: Array[LandingState] = [
+	LandingState.LANDING,
+	LandingState.SAFELY_STOPPING,
+	LandingState.UNSAFELY_STOPPING,
+]
+
 
 const BONUS_STATES: Array[LandingState] = [
 	LandingState.APPROACHING,
@@ -126,6 +135,13 @@ func enter_state(new_state: LandingState) -> void:
 	elif state in BONUS_STATES and new_state == LandingState.FLYING:
 		fadeout_bonus_label()
 
+	# landing audio
+	if new_state in GROUNDED_STATES:
+		if not wheel_audio.is_playing():
+			wheel_audio.play(randf_range(2.0, 4.0))
+	else:
+		wheel_audio.stop()
+
 	# set new state
 	#prints("old:", LandingState.find_key(state), "\tnew:", LandingState.find_key(new_state))
 	state = new_state
@@ -178,6 +194,7 @@ func landing_state(delta: float) -> void:
 		enter_state(LandingState.FLYING)
 		fadeout_bonus_label()
 	add_approach_bonus(delta/2)
+	update_wheel_audio_pitch()
 
 
 func safe_stopping_state(delta: float) -> void:
@@ -191,6 +208,7 @@ func safe_stopping_state(delta: float) -> void:
 	elif round(player_velocity_kph) == 0:
 		land()
 	add_stopping_bonus(delta)
+	update_wheel_audio_pitch()
 
 
 func unsafe_stopping_state(delta: float) -> void:
@@ -201,6 +219,7 @@ func unsafe_stopping_state(delta: float) -> void:
 	elif round(player_velocity_kph) == 0:
 		land()
 	add_unsafe_stopping_bonus(delta)
+	update_wheel_audio_pitch()
 
 
 func crashing_state() -> void:
@@ -290,3 +309,9 @@ func fadeout_bonus_label(tween_time: float = 1.0, after: float = 0) -> void:
 	tween.parallel().tween_property(bonus_label, "outline_modulate:a", 0, tween_time/2)
 	await tween.finished
 	kill_landing_bonus()
+
+
+# wheel audio
+
+func update_wheel_audio_pitch() -> void:
+	wheel_audio.pitch_scale = 0.7 + player.linear_velocity.length()/30.0

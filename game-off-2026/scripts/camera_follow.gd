@@ -55,6 +55,7 @@ func follow(delta: float) -> void:
 	var lerp_weight := 1.0 - exp(-camera_stiffness * delta)
 	global_position = global_position.lerp(get_new_position(), lerp_weight)
 	look_at(target.global_position, Vector3.UP)
+	rotation.x = clampf(rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
 
 
 func orbit(delta: float) -> void:

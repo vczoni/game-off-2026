@@ -114,6 +114,45 @@ script = ExtResource("4_yssoo")
 level_id = 4
 metadata/_custom_type_script = "uid://crfdomqhed1fx"
 
+[node name="Button5" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=2101875491]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme = ExtResource("4_iwede")
+theme_override_colors/font_color = Color(0.7102204, 0.92137307, 0.92952216, 1)
+theme_override_font_sizes/font_size = 64
+text = "LEVEL 5"
+script = ExtResource("4_yssoo")
+level_id = 5
+metadata/_custom_type_script = "uid://crfdomqhed1fx"
+
+[node name="Button6" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=908533428]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme = ExtResource("4_iwede")
+theme_override_colors/font_color = Color(0.7102204, 0.92137307, 0.92952216, 1)
+theme_override_font_sizes/font_size = 64
+text = "LEVEL 6"
+script = ExtResource("4_yssoo")
+level_id = 6
+metadata/_custom_type_script = "uid://crfdomqhed1fx"
+
+[node name="Button7" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=975605434]
+custom_minimum_size = Vector2(250, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme = ExtResource("4_iwede")
+theme_override_colors/font_color = Color(0.7102204, 0.92137307, 0.92952216, 1)
+theme_override_font_sizes/font_size = 64
+text = "LEVEL 7"
+script = ExtResource("4_yssoo")
+level_id = 7
+metadata/_custom_type_script = "uid://crfdomqhed1fx"
+
 [node name="ReturnButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=415978117]
 process_mode = 3
 custom_minimum_size = Vector2(200, 0)

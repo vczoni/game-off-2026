@@ -42,6 +42,7 @@ game_state = 1
 
 [node name="Player" parent="." unique_id=1441651900 instance=ExtResource("2_u81e1")]
 transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.9999999, 0, 0, 0)
+cg_trans_trim = 0.04
 
 [node name="Marker3D" type="Marker3D" parent="Player" unique_id=1238694124]
 transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 1.0000001, 0, 0.7, 0.7)
@@ -49,7 +50,7 @@ transform = Transform3D(0.99999964, 0, 0, 0, 0.99999964, 0, 0, 0, 1.0000001, 0, 
 [node name="CameraFollow" type="Camera3D" parent="." unique_id=1306340326 node_paths=PackedStringArray("target")]
 process_mode = 3
 near = 0.25
-far = 16000.0
+far = 50000.0
 script = ExtResource("3_b6bv0")
 target = NodePath("../Player/Marker3D")
 camera_distance_y = 2.5
@@ -104,6 +105,7 @@ metadata/_edit_lock_ = true
 [node name="LandingPad1" type="Node3D" parent="LandingPads" unique_id=1934875946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 41)
 script = ExtResource("14_6ui35")
+active_on_levels = Array[int]([1])
 metadata/_custom_type_script = "uid://d38x7c5n1milt"
 
 [node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad1" unique_id=743862278]
@@ -124,6 +126,7 @@ size = Vector3(20, 3, 110)
 [node name="LandingPad2" type="Node3D" parent="LandingPads" unique_id=1884671032]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -200, 40, -350)
 script = ExtResource("14_6ui35")
+active_on_levels = Array[int]([3, 7])
 metadata/_custom_type_script = "uid://d38x7c5n1milt"
 
 [node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad2" unique_id=379620387]
@@ -144,6 +147,7 @@ size = Vector3(80, 3, 159.67627)
 [node name="LandingPad3" type="Node3D" parent="LandingPads" unique_id=40609297]
 transform = Transform3D(0.9465574, 0, -0.32253537, 0, 1, 0, 0.32253537, 0, 0.9465574, 343.2532, 147.21811, 211.83852)
 script = ExtResource("14_6ui35")
+active_on_levels = Array[int]([2, 5])
 metadata/_custom_type_script = "uid://d38x7c5n1milt"
 
 [node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad3" unique_id=512702966]
@@ -164,6 +168,7 @@ size = Vector3(20, 3, 90.69678)
 [node name="LandingPad4" type="Node3D" parent="LandingPads" unique_id=2064736053]
 transform = Transform3D(-0.018679827, 0, -0.99982554, 0, 1, 0, 0.99982554, 0, -0.018679827, 201.62274, 56.37863, 431.55664)
 script = ExtResource("14_6ui35")
+active_on_levels = Array[int]([6, 4])
 metadata/_custom_type_script = "uid://d38x7c5n1milt"
 
 [node name="Lane" type="CSGBox3D" parent="LandingPads/LandingPad4" unique_id=689064641]

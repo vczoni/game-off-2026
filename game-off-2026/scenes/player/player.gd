@@ -27,7 +27,7 @@ var cg_xz_trim: Vector2
 @onready var cg_range: MeshInstance3D = $CoG/RangeMesh
 @onready var landing_sensors: Node3D = $LandingSensors
 @onready var landing_detector: Area3D = $LandingCollisionDetector
-@onready var wind_noise: AudioStreamPlayer3D = $AudioStreamPlayer3D
+@onready var wind_noise: AudioStreamPlayer3D = $SFX/WindNoise
 @onready var aero: Aerodynamics = $Aerodynamics
 
 
@@ -66,7 +66,7 @@ func init_player() -> void:
 	center_of_mass.z += cg_trans_trim
 	initial_cg = center_of_mass
 	angular_velocity = Vector3.ZERO
-	reset_cg_trim()
+	hard_reset_cg_trim()
 	lock_rotation = false
 	cg_range.position.y = center_of_mass.y
 	var cg_plane := cg_range.mesh as PlaneMesh

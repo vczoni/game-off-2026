@@ -75,6 +75,7 @@ func reset_level() -> void:
 	_initial_player_position = player.global_position
 	GameScores.reset_best_scores(n_levels)
 	reset_score_aux_vars()
+	update_hud_best_values()
 	update_landing_pads()
 
 
@@ -94,6 +95,7 @@ func hide_ui() -> void:
 func reset_player() -> void:
 	player.reset_body()
 	camera_follow.reset_position()
+	camera_follow.set_to_follow()
 	reset_score_aux_vars()
 
 
@@ -213,9 +215,8 @@ func register_best_scores() -> void:
 
 func update_landing_pads() -> void:
 	var landing_pads_node = $LandingPads
-	for i in range(n_levels):
-		var landing_pad: LandingPad = landing_pads_node.get_child(i)
-		if (i+1) == current_level_id:
+	for landing_pad: LandingPad in landing_pads_node.get_children():
+		if current_level_id in landing_pad.active_on_levels:
 			landing_pad.activate()
 		else:
 			landing_pad.deactivate()
@@ -250,13 +251,13 @@ func change_level(level_id: int) -> void:
 	current_level.queue_free()
 	set_current_level(level_id)
 	reset_level()
+	present_level_label()
 
 
 func next_level() -> void:
 	if current_level_id < n_levels:
 		change_level(current_level_id+1)
 		camera_follow.set_to_follow()
-		present_level_label()
 	else:
 		GameManager.game_over()
 

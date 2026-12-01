@@ -40,7 +40,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.627451, 1, 0.99607843, 0.7372549)
 theme_override_fonts/font = ExtResource("1_w8uqo")
 theme_override_font_sizes/font_size = 123
-text = "GLIDESHIFTER"
+text = "GLIDESLOPE"
 horizontal_alignment = 1
 
 [node name="ButtonContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=395813795]

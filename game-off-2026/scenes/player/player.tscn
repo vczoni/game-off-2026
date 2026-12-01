@@ -7,9 +7,10 @@
 [ext_resource type="Script" uid="uid://blemx75oy0msx" path="res://scenes/player/landing_sensors.gd" id="5_p47bc"]
 [ext_resource type="FontFile" uid="uid://btjf4l1ct8ndq" path="res://assets/fonts/Lilita_One/LilitaOne-Regular.ttf" id="6_75vfm"]
 [ext_resource type="AudioStream" uid="uid://doethuc3c17m0" path="res://assets/sfx/476849__jackyyang09__wind-ambience-looping.wav" id="7_0owmy"]
+[ext_resource type="AudioStream" uid="uid://ft46v2gupohp" path="res://assets/sfx/251662__obxjohn__tires-on-gravel-road-2.mp3" id="8_qek5x"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rssyh"]
-friction = 0.55
+friction = 0.45
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c113o"]
 points = PackedVector3Array(0.45, 0, 0.65, 0.45, 0, -0.65, -1.6, 1.23, -3.43, -1, 1.23, -3.43, 1.62, 1.23, 0, -1, 1.23, 3.43, -1.6, 1.23, 3.43, -1.615, 0.76, 0, -1.655, 1.23, 0)
@@ -37,6 +38,7 @@ contact_monitor = true
 max_contacts_reported = 2
 angular_damp = 4.0
 script = ExtResource("1_gmlin")
+cg_trans_trim = -0.1
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1625455433]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
@@ -73,9 +75,10 @@ metadata/_custom_type_script = "uid://b8dk4b3c1wp3k"
 target_position = Vector3(0, -3.8, 0)
 collision_mask = 5
 
-[node name="LandingSensors" type="Node3D" parent="." unique_id=2135933993 node_paths=PackedStringArray("player")]
+[node name="LandingSensors" type="Node3D" parent="." unique_id=2135933993 node_paths=PackedStringArray("player", "wheel_audio")]
 script = ExtResource("5_p47bc")
 player = NodePath("..")
+wheel_audio = NodePath("../SFX/WheelNoise")
 
 [node name="ApproachingSensor" type="RayCast3D" parent="LandingSensors" unique_id=1140376485]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.439)
@@ -121,5 +124,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55010986, -0.0078125)
 shape = SubResource("BoxShape3D_75vfm")
 debug_color = Color(0.79667073, 0.26820043, 0.81728125, 0.41960785)
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1147722032]
+[node name="SFX" type="Node3D" parent="." unique_id=1380765530]
+
+[node name="WindNoise" type="AudioStreamPlayer3D" parent="SFX" unique_id=1147722032]
 stream = ExtResource("7_0owmy")
+
+[node name="WheelNoise" type="AudioStreamPlayer3D" parent="SFX" unique_id=161987743]
+stream = ExtResource("8_qek5x")
+volume_db = -15.0

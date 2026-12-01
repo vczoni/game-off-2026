@@ -19,7 +19,7 @@ enum GameState {
 
 var state: GameState
 var last_state: GameState
-var level_selection_enabled: bool = false
+var level_selection_enabled: bool = true
 var main: Node
 
 
@@ -39,6 +39,9 @@ var level_paths: Array = [
 	LevelPathInfo.new("LEVEL 2", "res://scenes/levels/level_02.tscn"),
 	LevelPathInfo.new("LEVEL 3", "res://scenes/levels/level_03.tscn"),
 	LevelPathInfo.new("LEVEL 4", "res://scenes/levels/level_04.tscn"),
+	LevelPathInfo.new("LEVEL 5", "res://scenes/levels/level_05.tscn"),
+	LevelPathInfo.new("LEVEL 6", "res://scenes/levels/level_06.tscn"),
+	LevelPathInfo.new("LEVEL 7", "res://scenes/levels/level_07.tscn"),
 ]
 
 
@@ -158,6 +161,7 @@ func is_landed() -> bool:
 
 func is_on_ui() -> bool:
 	return state in [GameState.CONTROLS, GameState.CREDITS, GameState.LEVEL_SELECTION]
+
 
 # level handling
 

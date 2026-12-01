@@ -1,20 +1,20 @@
-[gd_scene format=3 uid="uid://dkfaxvxt1l3ku"]
+[gd_scene format=3 uid="uid://bw18xfrxn153e"]
 
 [ext_resource type="PackedScene" uid="uid://c6anslygwm3mp" path="res://scenes/levels/player_placeholder.tscn" id="1_fvfhs"]
 [ext_resource type="Texture2D" uid="uid://bgh0w0jlf453t" path="res://assets/skybox/golden_gate_hills_4k.exr" id="1_o4mod"]
 
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_w30uw"]
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_2djvx"]
 panorama = ExtResource("1_o4mod")
 
 [sub_resource type="Sky" id="Sky_i2aat"]
-sky_material = SubResource("PanoramaSkyMaterial_w30uw")
+sky_material = SubResource("PanoramaSkyMaterial_2djvx")
 
 [sub_resource type="Environment" id="Environment_2djvx"]
 background_mode = 2
 sky = SubResource("Sky_i2aat")
 glow_enabled = true
 
-[node name="Level02" type="Node3D" unique_id=1607144079]
+[node name="Level03" type="Node3D" unique_id=1607144079]
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=529221567]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -24,5 +24,5 @@ shadow_enabled = true
 environment = SubResource("Environment_2djvx")
 
 [node name="PlayerPlaceholder" parent="." unique_id=2005679955 instance=ExtResource("1_fvfhs")]
-transform = Transform3D(0.6584749, 0, -0.75260234, 0, 1, 0, 0.75260234, 0, 0.6584749, -16.018, 364.652, 50)
-player_initial_speed = 40
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, 200, 190, -50.00003)
+player_initial_speed = 30

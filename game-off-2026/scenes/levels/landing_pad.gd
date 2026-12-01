@@ -2,6 +2,8 @@ class_name LandingPad
 extends Node3D
 
 
+@export var active_on_levels: Array[int]
+
 @onready var landing_field: CSGBox3D = $Field
 @onready var landing_track: CSGBox3D = $Lane
 

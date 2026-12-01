@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://djra105e2ocor"]
+
+[ext_resource type="Texture2D" uid="uid://bgh0w0jlf453t" path="res://assets/skybox/golden_gate_hills_4k.exr" id="1_eafdw"]
+[ext_resource type="PackedScene" uid="uid://c6anslygwm3mp" path="res://scenes/levels/player_placeholder.tscn" id="2_ux21u"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_c5o3r"]
+panorama = ExtResource("1_eafdw")
+
+[sub_resource type="Sky" id="Sky_i2aat"]
+sky_material = SubResource("PanoramaSkyMaterial_c5o3r")
+
+[sub_resource type="Environment" id="Environment_2djvx"]
+background_mode = 2
+sky = SubResource("Sky_i2aat")
+glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.47578543, 0.5677912, 0.60326415, 1)
+fog_density = 0.0015
+fog_height = 100.0
+fog_height_density = 0.03
+
+[node name="Level06" type="Node3D" unique_id=1607144079]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=529221567]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1364744447]
+environment = SubResource("Environment_2djvx")
+
+[node name="PlayerPlaceholder" parent="." unique_id=2005679955 instance=ExtResource("2_ux21u")]
+transform = Transform3D(0.91906744, 0.102000535, 0.38067114, 0, 0.9659258, -0.25881898, -0.39409983, 0.23787218, 0.887751, 580, 230, 330)
+player_initial_speed = 42
